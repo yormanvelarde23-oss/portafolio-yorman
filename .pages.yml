@@ -3,7 +3,8 @@ content:
     label: Acerca de mí
     type: file
     path: portafolio-yorman/content/about.md
+    format: yaml
     fields:
-      - name: body
+      - name: description
         label: Descripción profesional
-        type: rich-text
+        type: text
