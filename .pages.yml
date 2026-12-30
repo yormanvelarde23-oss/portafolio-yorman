@@ -1,0 +1,9 @@
+content:
+  - name: about
+    label: Acerca de mí
+    type: file
+    path: portafolio-yorman/content/about.md
+    fields:
+      - name: body
+        label: Descripción profesional
+        type: rich-text
