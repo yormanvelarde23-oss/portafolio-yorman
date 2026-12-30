@@ -132,7 +132,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;border
 
 <section class="sec blue about" id="about">
   <h2 class="rv">Acerca de Yorman</h2>
-  <p class="rv">I am a Graphic Designer, whit a lot experience in: UX/UI - BRANDING - SOCIAL MEDIA - PACKAGING - NAMIMNG - SOCIAL MEDIA - MARKETING DIGITAL</p>
+  <p class="rv" id="about-description"></p>
 </section>
 
 <section class="sec" id="servicios">
@@ -215,6 +215,22 @@ stop.addEventListener('click',()=>{paused=!paused;stop.textContent=paused?'Reanu
 if('IntersectionObserver'in window)new IntersectionObserver(e=>{seen=e[0].isIntersecting;run()}).observe(story);
 addEventListener('resize',run);calm.addEventListener('change',run);
 run();
+</script>
+<script>
+  fetch('./content/about.md')
+    .then(response => response.text())
+    .then(text => {
+      const data = {};
+      text.split('\n').forEach(line => {
+        const separator = line.indexOf(':');
+        if (separator !== -1) {
+          data[line.slice(0, separator).trim()] = line.slice(separator + 1).trim().replace(/^["']|["']$/g, '');
+        }
+      });
+
+      document.getElementById('about-description').textContent = data.description || '';
+    })
+    .catch(error => console.error('Error cargando descripción:', error));
 </script>
 </body>
 </html>
